@@ -1,6 +1,6 @@
 ---
 name: agent-project-context-folder
-description: Create or update a PCF (Project Context Folder) for a local folder or an external project supplied by website URL, with a short entry map and task-specific references. Use for "create a pcf for this folder", "make a PCF for this website", "PCF this folder", or "update this project's PCF". Default to the local project's pcf directory; honor a chosen external destination. Source code is not required. Create actual context files, not just a plan. Does not wire context into an application runtime.
+description: Create or update a PCF (Project Context Folder) for a local folder or an external project supplied by website URL. Use for "create a pcf for this folder", "make a PCF for this website", "PCF this folder", or "update this project's PCF". Local projects use their pcf directory; external projects get their own project directory containing AGENTS.md and pcf. Honor explicit destination overrides. Source code is not required. Create actual context files, not just a plan. Does not wire context into an application runtime.
 ---
 
 # Agent Project Context Folder
@@ -13,7 +13,9 @@ Distinguish the **subject** (the project being described) from the **destination
 
 Treat "create a pcf for this folder" as a request to inspect the selected folder and write its PCF. "This folder" means an explicitly selected or supplied folder, otherwise the current workspace. For a local project, create `<project>/pcf/` by default. Refresh an existing equivalent context folder in place unless the user asks for another location.
 
-For any subject, honor a specified destination, creating missing directories. An exact PCF path is the PCF root: do not append another `pcf/`. When the user names only a parent location, create a clearly named child such as `<project-name>-pcf/`. For an external subject without a destination, use an already established output location; otherwise ask where to save it while continuing useful read-only research. Do not treat an unrelated current repository as the external project's home.
+For an external subject, create a dedicated project directory containing a root `AGENTS.md` and a `pcf/` child. Use a user-supplied project name or a filesystem-safe name derived from the site name or hostname. If the user supplies a parent location, create `<parent>/<project-name>/`; if they supply an exact project directory, use that directory. With no location, use an established projects/output location, or ask where to create the project while continuing useful read-only research. Never assume an unrelated current repository is the external project's home.
+
+For any subject, honor an explicit PCF-only destination override: when the user specifically names the exact PCF directory, use it directly without an extra `pcf/`. Do not interpret an ordinary external-project destination as this exception. Do not initialize Git, scaffold an application, or create empty asset/output folders merely because a project directory is being created. Existing external PCFs keep their layout on refresh unless the user requests migration.
 
 Check existing destination content before writing. Refresh only a PCF for the same subject; never overwrite an unrelated PCF or its parent instructions. This request authorizes context documents and appropriate entry-point links, not reorganizing original files. Deliver actual files with verified links, not only a suggested tree. For an empty local folder, create a minimal map with unknown purpose clearly labeled and ask only for information needed to fill it meaningfully.
 
@@ -43,7 +45,7 @@ Use only accessible content and already authorized access. Do not submit forms, 
 - Keep reusable guidance separate from task outputs. Link to existing artifacts and their status source; create output folders only when requested work produces outputs.
 - Existing documentation stays in place. The PCF points to it using relative links where practical; it does not reproduce the repository or collect every file into context.
 - If a database or external document owns the project note, preserve that authority. Update through its authorized interface when available; otherwise prepare a clearly labeled proposal and report the missing access. Never edit a generated copy as though it updates the live note.
-- For a PCF inside a local project, add a short routing section to that project's existing root `AGENTS.md`; create a minimal one if absent. Preserve all existing rules and link to the actual PCF path. For a standalone external PCF, its own `AGENTS.md` is the entry point: do not create or edit instructions in an unrelated parent directory. Add other harness pointers only when their use and entry convention are established.
+- In the local or newly created external project directory, add a short routing section to the root `AGENTS.md`; create a minimal one if absent. Preserve all existing rules and link to the actual PCF map. Keep that root entry short; detailed project facts belong under `pcf/` or in linked sources. For an explicit PCF-only destination, its own `AGENTS.md` is the entry point. Never modify instructions in an unrelated parent directory. Add other harness pointers only when their use and entry convention are established.
 
 For example, a small software project's PCF may need just `AGENTS.md` and `CONTEXT.md`, with links to existing architecture, development commands, and decision records. A brand project may need an additional asset index. Choose from the actual work, not a fixed software-only template.
 

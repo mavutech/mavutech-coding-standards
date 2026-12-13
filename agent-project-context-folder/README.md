@@ -34,15 +34,27 @@ The existing `setup.sh` configures Copilot instructions. It does not install thi
 
 Say **Create a PCF for this folder**. To refresh it, say **Update this project's PCF**.
 
-For a local project, the default destination is `<project>/pcf/`. You can choose any other destination. For an external project, a website URL is enough; development code is not required.
+For a local project, the default destination is `<project>/pcf/`. For an external project, a website URL is enough; the skill creates a dedicated project directory with a root `AGENTS.md` and a `pcf/` child. Development code is not required.
 
 Examples:
 
-> Create a PCF for https://example.com and save it at C:\Projects\example-pcf.
+> Create a project for https://example.com under C:\Projects and build its PCF.
 
-> Create a PCF for this project under /Users/me/Research/client-pcf.
+> Create a PCF for https://example.com in the project directory /Users/me/Research/example.
 
-An exact destination is used directly, without another nested `pcf` directory. If you provide only a parent folder, the skill creates a named child. If an external project has no destination and no established output location, it asks where to save it while researching accessible material.
+An exact project directory is used directly; a parent folder gets a named project child. If an external project has no destination and no established projects/output location, the skill asks where to create it while researching accessible material. You can explicitly override the structure by naming a PCF-only destination, for example: "Save only the PCF files directly in C:\Research\example-context."
+
+Default external-project layout:
+
+```text
+example/
+  AGENTS.md           # Short entry point linking to the PCF map
+  pcf/
+    AGENTS.md         # Task-to-reference map
+    CONTEXT.md        # Verified project facts and sources
+```
+
+Assets, references, and deliverables can be added when needed. Creating this directory does not initialize a Git repository or scaffold application code.
 
 The skill inspects the target and normally creates:
 
@@ -51,7 +63,7 @@ The skill inspects the target and normally creates:
 - Additional references only where useful material exists.
 - A short link in the project's root `AGENTS.md`, preserving existing instructions.
 
-For a standalone external PCF, `AGENTS.md` and `CONTEXT.md` sit directly in the chosen destination. Its own map is the entry point; unrelated parent instructions are left alone. Website research records source URLs and access dates, distinguishes observations from site claims and inferences, and leaves unavailable implementation details explicitly unknown. It does not modify the website.
+For an external project, the root `AGENTS.md` points into `pcf/`; unrelated parent instructions are left alone. Website research records source URLs and access dates, distinguishes observations from site claims and inferences, and leaves unavailable implementation details explicitly unknown. It does not modify the website. Refreshing an older PCF preserves its layout unless migration is requested.
 
 An existing equivalent context folder is updated in place. Existing documentation remains authoritative and is linked rather than copied. Generated PCFs belong to their projects; do not commit customer project knowledge to this standards repository.
 
