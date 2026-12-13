@@ -34,12 +34,24 @@ The existing `setup.sh` configures Copilot instructions. It does not install thi
 
 Say **Create a PCF for this folder**. To refresh it, say **Update this project's PCF**.
 
+For a local project, the default destination is `<project>/pcf/`. You can choose any other destination. For an external project, a website URL is enough; development code is not required.
+
+Examples:
+
+> Create a PCF for https://example.com and save it at C:\Projects\example-pcf.
+
+> Create a PCF for this project under /Users/me/Research/client-pcf.
+
+An exact destination is used directly, without another nested `pcf` directory. If you provide only a parent folder, the skill creates a named child. If an external project has no destination and no established output location, it asks where to save it while researching accessible material.
+
 The skill inspects the target and normally creates:
 
 - `pcf/AGENTS.md`: a short task-to-file map.
 - `pcf/CONTEXT.md`: project facts, constraints, sources, and maintenance guidance.
 - Additional references only where useful material exists.
 - A short link in the project's root `AGENTS.md`, preserving existing instructions.
+
+For a standalone external PCF, `AGENTS.md` and `CONTEXT.md` sit directly in the chosen destination. Its own map is the entry point; unrelated parent instructions are left alone. Website research records source URLs and access dates, distinguishes observations from site claims and inferences, and leaves unavailable implementation details explicitly unknown. It does not modify the website.
 
 An existing equivalent context folder is updated in place. Existing documentation remains authoritative and is linked rather than copied. Generated PCFs belong to their projects; do not commit customer project knowledge to this standards repository.
 

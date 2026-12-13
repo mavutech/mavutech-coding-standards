@@ -114,6 +114,8 @@ recommendations, and next steps. Implementation still requires explicit approval
 
 Say **"Create a PCF for this folder"** to prepare a small context map and references for agents working on a project. Say **"Update this project's PCF"** to refresh it. Existing instructions and source documents are preserved.
 
+Local PCFs default to `<project>/pcf/`. You can also request a PCF for an external website using only its URL and save the folder at a chosen location; no development code is required.
+
 Install the skill from [agent-project-context-folder](agent-project-context-folder/README.md). That page includes a shareable installation request, Codex and manual installation options, and usage without installation. Adding the standards submodule alone does not install a skill into an assistant's discovery directory.
 
 ### Development and tickets
