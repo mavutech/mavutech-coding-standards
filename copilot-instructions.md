@@ -365,3 +365,7 @@ Apply [Enterprise Security](docs/standards/enterprise-security.md) alongside the
 
 ## Enterprise QA integration
 For QA planning and implementation/ticket verification read docs/standards/enterprise-qa.md and docs/standards/ticket-lifecycle.md. Acceptance criteria are the primary, strictest product QA gate. Approved designer mocks are a secondary comparison with practical tolerance; minor cosmetic drift is advisory unless explicitly required. Preserve mandatory security/accessibility controls and explicit owner delivery gates. Report criterion results, design observations and material risks separately. Meera Iyer (enterprise-qa) owns independent QA verification; developer completion, QA verification, owner acceptance and release are separate decisions.
+
+## Project Context Folder skill
+
+For "create a PCF for this folder", "make a PCF", "PCF this folder", or "update this project's PCF", read [Agent Project Context Folder](agent-project-context-folder/SKILL.md) from the selected standards directory. PCF means Project Context Folder. Use the selected folder or current workspace and create or refresh the actual context files. Preserve existing instructions and authoritative documents; keep the entry map short and load detailed references only for the current task. This is an on-request documentation workflow, not a mandatory project setup or permission to change application code. See [installation and usage](agent-project-context-folder/README.md) for other machines and assistants.

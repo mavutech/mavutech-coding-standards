@@ -14,9 +14,10 @@ It contains:
 - Individual standards files for every layer of your stack
 - A codebase audit system that scores any project against your standards
 - A reports skill for clear, consistent reports and plans
+- A [Project Context Folder skill](agent-project-context-folder/README.md) for "Create a PCF for this folder", including installation on other machines and assistants
 - A setup script that wires everything into VS Code
 
-Nothing lives in your individual project repos — they just reference this one.
+Shared standards and skills live here. Projects reference them and keep their own generated context folders alongside their source files. The setup script does not install assistant skills; use the PCF installation instructions linked above.
 
 ---
 

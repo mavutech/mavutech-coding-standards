@@ -1,9 +1,9 @@
 # mavutech-coding-standards
 
 Single source of truth for all Mavutech / Technically Focused engineering standards.
-Every project references this repo. Nothing lives in individual codebases.
+Every project references this repo. Shared standards and skills live here; generated project context lives with its own project.
 
-**Version 1.1.0** — Reports skill added. Audit and security standards retained.
+**Version 1.2.0** — Project Context Folder (PCF) skill added alongside reports and tickets.
 
 ---
 
@@ -24,6 +24,11 @@ mavutech-coding-standards/
 
   tickets/
     SKILL.md                    # Required ticket title, body, and readiness checks
+
+  agent-project-context-folder/
+    README.md                   # Install and use the PCF skill on another machine
+    SKILL.md                    # Create or refresh a project's navigable context folder
+    agents/openai.yaml          # Codex display name and invocation prompt
 
   docs/standards/
     react-web.md                # React web — components, hooks, styling, routing, security
@@ -104,6 +109,14 @@ recommendations, and next steps. Implementation still requires explicit approval
 ---
 
 ## Daily Development Workflow
+
+### Project Context Folders
+
+Say **"Create a PCF for this folder"** to prepare a small context map and references for agents working on a project. Say **"Update this project's PCF"** to refresh it. Existing instructions and source documents are preserved.
+
+Install the skill from [agent-project-context-folder](agent-project-context-folder/README.md). That page includes a shareable installation request, Codex and manual installation options, and usage without installation. Adding the standards submodule alone does not install a skill into an assistant's discovery directory.
+
+### Development and tickets
 
 For ticket creation or review, use `tickets/SKILL.md` (or `.standards/tickets/SKILL.md` in a project). Every ticket requires an `AREA - CODE - Action` title, such as `FE - SE01 - Add button`, plus Description, Problem, Solution, and testable Acceptance criteria. Include Technical details when needed. The skill checks authoring quality; it does not install GitHub-side validation.
 

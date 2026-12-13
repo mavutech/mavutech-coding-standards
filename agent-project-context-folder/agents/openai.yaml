@@ -1,0 +1,4 @@
+interface:
+  display_name: "PCF — Agent Project Context Folder"
+  short_description: "Create a PCF with a small map and task-specific context"
+  default_prompt: "Use $agent-project-context-folder to create a PCF for this folder, with a short entry map and context loaded only when needed."
