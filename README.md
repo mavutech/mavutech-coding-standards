@@ -120,7 +120,7 @@ Install the skill from [agent-project-context-folder](agent-project-context-fold
 
 ### Development and tickets
 
-For ticket creation or review, use `tickets/SKILL.md` (or `.standards/tickets/SKILL.md` in a project). Every ticket requires an `AREA - CODE - Action` title, such as `FE - SE01 - Add button`, plus Description, Problem, Solution, and testable Acceptance criteria. Include Technical details when needed. The skill checks authoring quality; it does not install GitHub-side validation.
+For ticket creation or review, use `tickets/SKILL.md` (or `.standards/tickets/SKILL.md` in a project). Every ticket requires an `AREA - CODE - Action` title, such as `FE - SE01 - Add button`, plus Description, Problem, Solution, and testable Acceptance criteria. Include Technical details when needed. Define the evidence, finish line, exclusions and approval authority before starting. Follow the [ticket lifecycle](docs/standards/ticket-lifecycle.md) to reuse verified results, record blockers and update the tracker. These instructions guide agents. They install no background service or tracker automation.
 
 Copilot reads `copilot-instructions.md` automatically on every prompt.
 Before generating any code it will pause, confirm the task, declare which standards apply,

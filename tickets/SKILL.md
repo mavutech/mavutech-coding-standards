@@ -1,11 +1,23 @@
 ---
 name: tickets
-description: Draft, create, update, or review work tickets and book-by-book ticket series. Enforce MavuTech title formatting, description, problem and solution statements, testable acceptance criteria, and technical details when needed, in GitHub or another tracker.
+description: Draft, create, review, resume, and close work tickets and ticket series, including book-by-book work. Use for acceptance checks, evidence reuse and blocker handoffs. Enforce MavuTech title formatting, description, problem and solution statements, testable acceptance criteria, and technical details when needed, in GitHub or another tracker.
 ---
 
 # Tickets
 
 Apply this contract to every ticket you create or substantively update. Use plain language and keep detail proportional to the work. Ticket bodies use the structure below, not the six-section reports format.
+
+## Define one finish line
+
+Before saving, make these five answers clear in the existing headings. Keep simple tickets short.
+
+1. **Outcome** · What one observable result will this ticket deliver, and for whom?
+2. **Proof** · Which check, expected result and evidence will demonstrate each requirement? Identify the relevant environment, version, operation and platform where they matter.
+3. **Done when** · What exact result permits closure? Identify any mandatory review, approval or decision, and the role responsible.
+4. **Separate work** · Which steps belong elsewhere? Link the owning tickets. Keep a later dependency out of the earlier ticket's acceptance criteria unless it genuinely prevents delivery.
+5. **Authority** · Which decisions can the implementer make? Which depend on an owner? Record prior authorization and its scope. Mention approval only when relevant.
+
+Check prerequisites before starting. A missing prerequisite blocks only the work that needs it. Distinguish an external dependency from a routine implementation choice. For an unresolved decision, identify who can resolve it and the smallest action or evidence needed.
 
 ## Required title
 
@@ -34,7 +46,7 @@ Describe the intended result and enough of the approach for the next owner to ac
 
 ### Acceptance criteria
 
-Use unchecked checkboxes for independently verifiable outcomes. State observable behavior, expected content, or concrete evidence of completion. Include relevant failure cases and preservation requirements. Avoid vague criteria such as "works correctly" or "tests pass" without specifying what is checked. Do not mark criteria complete before verification.
+Use unchecked checkboxes for independently verifiable outcomes. State observable behavior, expected content, or concrete evidence of completion. Include relevant failure cases and preservation requirements. Avoid vague criteria such as "works correctly" or "tests pass" without specifying what is checked. Give each independently decidable condition its own checkbox. Preserve existing wording and verified checks on edits. For a numerical target, identify the reference, unit, sample or period, pass threshold and treatment of missing data. Label proposals until approved by the responsible role. A measured result and permission to act on it are different deliverables.
 
 ## Conditional details
 
@@ -50,6 +62,9 @@ For implementation details, check the project's `.standards/` and read the relev
 - Give each book or independently deliverable unit its own title, identity, scope, and acceptance criteria. Use verified catalogue IDs and counts when available; do not assume every catalogue entry is a complete work or omit prefaces and supplements silently.
 - Keep each child understandable on its own. Link shared requirements while retaining the child's essential acceptance criteria and completion boundary.
 - Preserve the requested team size and task scope. Do not add meetings, reviewers, or implementation work merely to fill a template.
+- Separate implementation, independent verification, distribution and live activation when they can finish independently. Reuse existing tickets first. Use milestones for small work with one owner and one finish line. Never create extra tickets without authorization.
+- Put each requirement on one owning ticket. Link to the result from related tickets. Define which children and approvals are required for the parent and which are deferred.
+- For a decision ticket, state whether a documented hold satisfies the outcome. A decision to hold cannot satisfy a requirement to deliver, approve or activate something.
 
 ## Quality gate and tracker workflow
 
@@ -61,4 +76,8 @@ When publishing is authorized, check for an existing matching ticket before crea
 
 Report actual ticket links and distinguish saved tickets, board additions, and pending drafts. This skill enforces agent authoring behavior; it does not install tracker-side validation or prevent other users from creating incomplete issues.
 
-For status changes, completion, and retention, follow the available MavuTech `docs/standards/ticket-lifecycle.md`. Keep this skill focused on ticket quality rather than duplicating that lifecycle.
+## Resume and close
+
+Follow the MavuTech `docs/standards/ticket-lifecycle.md` for execution, status changes and retention. A standalone installation may bundle the same standard at `references/ticket-lifecycle.md`. Preserve project-specific gates. If the lifecycle is unavailable, disclose the gap.
+
+Read the saved scope and evidence before running anything. Preserve the criteria agreed at the start, reuse valid results and require a specific reason to repeat a check. When authorized, update verified checkboxes and close eligible work in the tracker as part of execution. Verify saved results. Never silently move an unmet criterion to a later ticket.
