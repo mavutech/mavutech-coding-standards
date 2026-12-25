@@ -5,11 +5,11 @@
 
 ## Core Rules
 
-- One shared Axios base instance per project — never instantiate Axios ad hoc
+- One centralized credentialed Axios client per application and approved API trust boundary — never instantiate ad hoc or reuse it for arbitrary external destinations
 - Never call Axios directly from a component or thunk
 - All API calls go through a service file
 - One service file per resource (`userService.ts`, `paymentService.ts`)
-- 10 second timeout on every request — no exceptions
+- Default to a 10 second timeout; document bounded operation-specific exceptions in config
 - Firebase Auth token injected automatically via interceptor
 
 ---
@@ -55,16 +55,11 @@ client.interceptors.request.use(
 );
 
 /**
- * Response interceptor — normalizes errors and handles 401 sign-out.
+ * Response interceptor — normalizes errors; identity recovery follows the documented error-code policy.
  */
 client.interceptors.response.use(
   (response: AxiosResponse) => response,
   async (error) => {
-    if (error.response?.status === 401) {
-      const auth = getAuth();
-      await auth.signOut();
-      // Navigation to auth screen handled by auth state listener in app root
-    }
     return Promise.reject(normalizeError(error));
   }
 );
@@ -144,7 +139,7 @@ export const generateRequestId = (): string => uuidv4();
 
 | Rule | Requirement |
 |---|---|
-| Timeout | 10 seconds on every request |
+| Timeout | 10 second default; documented bounded exceptions |
 | Auth | Firebase token via interceptor — never manually |
 | Request ID | X-Request-ID header on every request |
 | Error shape | Always normalized via interceptor |
@@ -162,13 +157,19 @@ export const generateRequestId = (): string => uuidv4();
 - **HTTPS only:** The base URL must always be HTTPS in production — reject HTTP base URLs at config level
 - **Timeout is mandatory:** A missing timeout allows hanging connections that can be exploited for resource exhaustion
 - **Error messages:** Never surface raw Axios error details to the user — always use the normalized error shape
-- **Token handling:** Firebase tokens are short-lived — the interceptor must always call `getIdToken(true)` to force refresh when within the expiry window
-
-```ts
-// Force token refresh when within 5 minutes of expiry
-const token = await user.getIdToken(
-  user.stsTokenManager?.expirationTime - Date.now() < 5 * 60 * 1000
-);
-```
+- **Token handling:** Use public SDK getIdToken() behavior for refresh. Never read stsTokenManager internals or force refresh on every call. Distinguish invalid identity, failed App Check and denied permissions by stable API error codes; do not sign out on every 401 indiscriminately. Any recovery is bounded and must not silently replay a mutation.
 
 - **Dependency:** Pin `axios` to an exact version in package.json — axios has had historical supply chain incidents
+
+## Protected requests and safe retries
+
+Axios transports requests; it cannot enforce authorization. Apply [Security](security.md) and the chosen [Firebase data-access pattern](firebase-data-access.md). The setup example above illustrates basic identity injection only; it is not a complete security implementation.
+
+- Validate the resolved destination against approved HTTPS origins before attaching tokens; block arbitrary absolute URLs and prevent credential forwarding across redirects. Use separate uncredentialed clients for untrusted external destinations.
+- Where App Check is required, obtain its token through the supported SDK and attach X-Firebase-AppCheck alongside the identity token. Token acquisition failure must not downgrade a protected request to an unprotected one. Keep both tokens out of URLs, logs and error reports.
+- Centralize configurable timeouts, cancellation and error normalization. Ten seconds remains the default; document justified operation-specific limits rather than disabling timeouts. Cancel obsolete reads on workspace changes and handle stale responses without overwriting the new workspace.
+- Do not automatically retry a mutation after timeout, token refresh or network failure unless the server contract guarantees safe duplicate handling. Respect agreed retry bounds and backoff for safe operations. A timeout does not prove the server did nothing.
+- Preserve distinct codes for identity failure, failed attestation, forbidden access, invalid input, rate limits and unknown operation outcome. Show safe localized messages, never raw request configuration.
+- Firebase sign-in normally uses the Auth SDK. The illustrative custom auth service above applies only to a project deliberately choosing that architecture; it does not require sending Firebase passwords through a new API.
+
+Reference: [Firebase public token API](https://firebase.google.com/docs/reference/js/auth.user).

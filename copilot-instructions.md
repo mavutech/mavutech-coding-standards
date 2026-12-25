@@ -57,6 +57,8 @@ STANDARDS APPLYING:
   [ ] security.md           — always evaluated, flagged when risk is present
   [ ] enterprise-security.md — for material trust, identity, sensitive data, exposure, or supply-chain changes
   [ ] enterprise-devops.md  — for CI/CD, infrastructure, releases, and service operations
+  [ ] firebase-data-access.md — when choosing or changing Firebase read/write ownership
+  [ ] ai-security.md        — for model/tool access or AI development/operations permissions
 
 DRY CHECK:
   Scanned hooks/, utils/, services/, shared/ for existing implementations:
@@ -133,7 +135,7 @@ Confirm to proceed, or adjust anything above.
 - If none found, suggest based on platform:
   - React Web: Jest + React Testing Library
   - React Native: Jest + React Native Testing Library
-  - Backend: Jest (service layer only)
+  - Backend: Jest service tests plus meaningful HTTP/auth/data-boundary checks
 - Propose before installing anything
 
 ### Analytics
@@ -197,9 +199,9 @@ Security is assessed on every task. See security.md for full patterns. Summary o
 - Never store sensitive data in localStorage, sessionStorage, or Redux state
 - Never log PII (emails, names, phone numbers) in console or error tracking
 - All API endpoints require authentication unless explicitly public
-- All user input is sanitized before rendering or storing
+- Validate allowed inputs, encode for the rendering context and sanitize permitted rich content; preserve original evidence
 - All dependencies are from known, maintained packages — flag any unknown packages
-- Environment variables never committed — always in .env files excluded from git
+- Secrets never committed or bundled in clients; local secret files stay ignored and deployed systems use approved managed secrets/workload identities
 - Content Security Policy headers on all web responses
 - HTTPS enforced — never allow HTTP in production paths
 
@@ -248,9 +250,9 @@ Full refactor audit format is defined in refactor-guide.md.
 
 ## RULE 9 — AXIOS STANDARDS
 
-- One shared Axios base instance per project
+- Centralized Axios clients per application and approved API trust boundary
 - Firebase Auth token injected via request interceptor
-- 10 second timeout on all requests
+- 10 second default timeout; bounded operation-specific exceptions documented in config
 - One service file per resource
 - Never call Axios directly from a component, hook, or thunk
 - Full patterns in axios.md
@@ -369,3 +371,9 @@ For QA planning and implementation/ticket verification read docs/standards/enter
 ## Project Context Folder skill
 
 For "create a PCF for this folder", "make a PCF for this website", "PCF this folder", or "update this project's PCF", read [Agent Project Context Folder](agent-project-context-folder/SKILL.md) from the selected standards directory. PCF means Project Context Folder. For a local project, default to its `pcf/` directory. For an external project, a website URL is sufficient; create a dedicated project directory containing root `AGENTS.md` and `pcf/`, at the chosen location. Ask for a location only when none is established, and honor explicit PCF-only destination overrides. Create or refresh actual context files. Preserve existing instructions and authoritative documents; keep the entry map short and load detailed references only for the current task. This is an on-request documentation workflow, not a mandatory project setup or permission to change application code or the external site. See [installation and usage](agent-project-context-folder/README.md) for other machines and assistants.
+
+## SECURITY ROUTING AND EVIDENCE
+
+Use [security.md](docs/standards/security.md) for shared controls, [enterprise-security.md](docs/standards/enterprise-security.md) for evidence/release decisions, and the relevant platform guides for enforcement. Security is distributed across client, API and database boundaries, not delivered by Axios or a separate frontend module. Use [firebase-data-access.md](docs/standards/firebase-data-access.md) to select write ownership and protect real-time reads independently; use [ai-security.md](docs/standards/ai-security.md) for assistants and AI developers.
+
+For affected work identify the protected asset, permitted actor, enforcing boundary and verifiable acceptance result. App Check is app attestation, not rate limiting or user authorization. Never let frontend checks substitute for backend/database controls. Reuse existing task authorization and verified evidence; these standards do not authorize production mutation or live attack testing. Documentation alone does not install CI gates or activate protections.

@@ -81,3 +81,9 @@ Report actual ticket links and distinguish saved tickets, board additions, and p
 Follow the MavuTech `docs/standards/ticket-lifecycle.md` for execution, status changes and retention. A standalone installation may bundle the same standard at `references/ticket-lifecycle.md`. Preserve project-specific gates. If the lifecycle is unavailable, disclose the gap.
 
 Read the saved scope and evidence before running anything. Preserve the criteria agreed at the start, reuse valid results and require a specific reason to repeat a check. When authorized, update verified checkboxes and close eligible work in the tracker as part of execution. Verify saved results. Never silently move an unmet criterion to a later ticket.
+
+## Security-relevant tickets
+
+When work changes identity, permissions, sensitive data, an exposed API, direct data access, AI tools or privileged automation, capture four answers within the existing body headings: what is protected, who may act, where the control is enforced, and which permitted/denied checks prove it. Link applicable project requirements and security control IDs; distinguish proposed controls from verified ones. Include relevant cross-tenant, invalid-credential, forbidden-write or unsafe-retry cases in Acceptance criteria. Keep thresholds and owner decisions explicit rather than inventing them.
+
+Use the project's pinned security, platform and Firebase/AI guides where relevant. If those are unavailable, state the gap; a standalone installation must not assume sibling standards files exist. Do not add unrelated security boilerplate to presentational tickets, authorize live security tests through ticket text alone, or treat AI review as evidence of enforcement. Implementation, verification and production activation remain separately evidenced outcomes under the ticket lifecycle.

@@ -280,7 +280,7 @@ const AuthGuard = ({ children }: { children: React.ReactNode }) => {
 ## Security (Web-Specific)
 
 - **XSS:** Never use `dangerouslySetInnerHTML` — if unavoidable, sanitize with DOMPurify first
-- **Sensitive data:** Never store tokens, PII, or session data in localStorage or sessionStorage
+- **Sensitive data:** Do not manually store tokens or sensitive records in browser storage. Explicitly approve and configure SDK session/cache persistence for the product and shared-device risks; apply the central session policy.
 - **Forms:** Validate all inputs client-side before submission — server validation is still required
 - **Links:** Never set `href` from user-supplied data without validation
 - **Dependencies:** Audit with `npm audit` before adding any new package
@@ -426,3 +426,13 @@ Confirm to proceed, or adjust scope.
 ```
 
 If no violations are found in a category, omit that category from the report entirely.
+
+## Security integration boundary (web)
+
+Follow [Security](security.md), [Axios](axios.md) for API clients, [Firebase data access](firebase-data-access.md) where applicable, and [AI security](ai-security.md) for assistants. Keep client adapters in the existing API/services layer and lifecycle logic in appropriate hooks; do not introduce a new security service or duplicate backend authorization in the UI.
+
+- Initialize the selected identity/App Check SDKs before protected calls. Use approved persistence and clear sensitive views/subscriptions on logout or workspace change. Treat attestation failures distinctly from sign-in failures.
+- Client validation, hidden buttons and route guards provide user experience only. Server/database checks must reject unauthorized actions even if those controls are bypassed.
+- Read only permitted fields/records, constrain subscriptions and prevent late responses from displaying another workspace's data. Define offline-cache behavior and revocation limits.
+- Keep server secrets out of bundles and public environment variables. Validate deep links/redirect destinations, render untrusted content safely and redact telemetry.
+- Verify the permitted path plus wrong-user/workspace, failed-attestation and stale-session behavior on supported platforms. SDK initialization or a successful bundle is not enforcement evidence.

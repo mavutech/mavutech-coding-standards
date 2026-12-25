@@ -20,7 +20,7 @@ and growing threats. Enterprise grade means secure by default — not secured af
 - Firebase Auth ID tokens verified server-side on every protected request — never trust client-side auth state for sensitive operations
 - Role-based access control (RBAC) enforced at the service layer — not just the route
 - Token expiry handled gracefully — expired tokens trigger re-auth, not silent failures
-- Never store auth tokens in localStorage, sessionStorage, Redux state, or cookies without `HttpOnly` and `Secure` flags
+- Do not manually copy tokens into browser storage, Redux or logs. Document approved identity-SDK persistence and shared-device behavior; prefer a suitable server-session model where applicable. Server session cookies require HttpOnly, Secure and an appropriate SameSite/CSRF policy.
 
 ### Pattern — Server-Side Token Verification
 ```ts
@@ -45,7 +45,7 @@ export const authenticate = async (req: Request, res: Response, next: NextFuncti
 
 ### Rules
 - Validate all inputs server-side regardless of client-side validation
-- Sanitize all string inputs before storing or rendering
+- Validate input against its allowed schema; encode for the rendering context and sanitize permitted rich content with a vetted library. Do not blindly rewrite legal documents or other evidence.
 - Whitelist expected values — never blacklist
 - Reject requests that fail validation before they reach the service layer
 - Never trust query params, headers, route params, or request body without validation
@@ -157,7 +157,7 @@ db.collection(`users/${req.params.userId}`).get(); // if userId is unsanitized
 
 ## Environment and Secrets
 
-- All secrets, API keys, and credentials in `.env` files only
+- Keep secrets out of source and client bundles. Use ignored local environment files for development; prefer managed secrets and short-lived workload identities in deployed environments. Public client configuration is not a server credential.
 - `.env` files always in `.gitignore` — never committed under any circumstance
 - Maintain `.env.example` with placeholder values and comments
 - Never hardcode any credential, key, or environment-specific URL in source code
@@ -201,7 +201,8 @@ app.use(rateLimit({
 - Rules reviewed and tested before every production deployment
 
 ```
-// Firestore rules — minimum pattern
+// Illustrative direct-client-write pattern only; not the API-owned-write default.
+// Requires field/state restrictions before real use; see firebase-data-access.md.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -221,8 +222,7 @@ As AI is increasingly integrated into features and development workflows, additi
 attack surfaces must be considered:
 
 - **Prompt Injection:** If any feature processes user input through an AI model, sanitize
-  and bound the input before sending. Never pass raw user text directly as a system prompt
-  or alongside privileged instructions.
+  and bound the input before sending, but never treat sanitization as a reliable defense against prompt injection. Separate untrusted content from privileged instructions and enforce permissions at retrieval/tool boundaries. See [AI security](ai-security.md).
 
 - **Data Exfiltration via AI:** Never include sensitive data (tokens, PII, internal configs)
   in prompts sent to external AI APIs.
@@ -255,3 +255,32 @@ When auditing any codebase for security, flag:
 - [ ] Unbounded list queries without pagination or limits
 - [ ] Packages with `npm audit` vulnerabilities unaddressed
 - [ ] Firebase rules not reviewed before deployment
+
+## Security ownership and verification
+
+Mandatory baseline, added 2026-12-25. Use this document for common requirements, the platform guides for enforcement details, and [Enterprise Security](enterprise-security.md) controls ES-01 through ES-08 for evidence and release decisions. Security is not a separate application or a client-side package that makes other layers trusted.
+
+| Layer | Owns | Must not substitute for |
+| --- | --- | --- |
+| Web/mobile | Safe rendering, approved session persistence, app attestation where selected, request preparation and scoped subscription lifecycle | Server or database authorization |
+| API | Verified identity, operation/record/tenant permissions, validation, abuse limits, duplicate-operation handling and audit events | Client validation or hidden controls |
+| Database/storage | Access restrictions on every direct client path, separation of readable and privileged records | API middleware on a path that bypasses the API |
+| AI/tool boundary | Retrieval scope, permitted actions, output validation and consequential-action approval | Instructions inside a prompt |
+| Build/operations | Scoped credentials, required checks, monitoring, containment and recovery | A clean source-code scan alone |
+
+### Required outcomes
+
+- Deny protected access by default. Check current tenant/workspace and resource permissions for each operation. An authenticated user, valid App Check token or matching hostname is not authorization. Public endpoints and machine-to-machine callbacks require explicit route policies.
+- Require MFA for privileged human accounts; define recovery, revocation and sensitive-action reauthentication. Apply credential-stuffing and recovery-abuse controls without enabling easy account-lockout denial of service.
+- Bound requests, uploads, queries, subscriptions and expensive jobs. Choose limits by user/action and appropriate network signals; apply distributed enforcement when multiple instances serve requests. Do not blindly trust forwarded IP headers. Protect direct SDK paths separately from API paths. Budget alerts are not hard spending caps.
+- Validate allowed fields and state transitions, including ownership and permission changes. For retryable mutations, bind an operation identity to the authorized actor, scope and payload; reject conflicting reuse. Recheck authorization before returning saved results. Record ambiguous external outcomes for reconciliation, not blind retry.
+- Restrict upload types and sizes, inspect actual content, scan and quarantine untrusted files before privileged processing, and isolate parsers. Authorize both file access and derived content; a signed download URL is an access capability to protect.
+- Keep credentials server-side using managed secrets/workload identities where available; redact logs and audit sensitive changes. Define alert ownership, containment actions, session/credential revocation and tested restore procedures.
+
+### Enforce through delivery
+
+For security-relevant work, identify the protected asset, permitted actors, enforcing boundary and proof. Include permitted and denied cases: missing credentials, wrong role, wrong tenant, forbidden field changes, revoked access, duplicate writes and bounded resource use as applicable. Use the actual database rules and API boundary in tests, not only mocked UI checks.
+
+Projects must configure applicable secret/dependency/code scanning and security checks in CI, with required checks on protected release refs. Record tool coverage and unresolved findings against the reviewed revision. Follow ES-08 for remediation/dated exceptions and [Enterprise DevOps](enterprise-devops.md) for release gates and recovery. A document or AI review does not install these controls or prove they passed. Live security tests require explicit scope and authorization.
+
+See [Firebase data access](firebase-data-access.md) for selectable read/write patterns and [AI security](ai-security.md) for assistants and AI developers. Purely presentational changes need only relevant checks; do not manufacture security work unrelated to their effect.

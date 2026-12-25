@@ -7,7 +7,7 @@
 
 Detect test framework from package.json:
 - `jest` + `@testing-library/react-native` → use patterns below
-- `jest` only (backend) → service layer tests only
+- `jest` only (backend) → service tests and relevant API/auth/data-boundary tests
 - None found → suggest installing based on project type before proceeding
 
 ---
@@ -127,10 +127,10 @@ describe('authService', () => {
 
 ---
 
-## Backend: Jest — Service Layer Only
+## Backend: Jest — Services and Security Boundaries
 
 Controllers are thin by design. Business logic lives in services.
-Testing services gives maximum coverage where it counts.
+Test business logic in services. Also test meaningful HTTP, identity, tenant and database-rule boundaries where service-only mocks cannot establish enforcement. Apply [Security](security.md) and the chosen [Firebase data-access pattern](firebase-data-access.md); do not add tests that only mirror trivial controllers.
 
 ```ts
 // src/services/__tests__/userService.test.ts

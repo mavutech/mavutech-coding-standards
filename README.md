@@ -43,6 +43,8 @@ mavutech-coding-standards/
     analytics.md                # Firebase Analytics, event naming, PII rules
     security.md                 # Cross-cutting security — auth, input, AI threat vectors
     enterprise-security.md      # Trust, identity, data protection, and security verification
+    firebase-data-access.md     # Selectable read/write patterns and direct-access protection
+    ai-security.md              # Product assistants and AI developer/tool boundaries
     enterprise-qa.md            # Acceptance traceability, design comparison, defects and retesting
     enterprise-devops.md        # CI/CD, artifact integrity, rollout, and operations
     refactor-guide.md           # Audit and refactor workflow with security checklist
@@ -151,3 +153,9 @@ git push
 git submodule update --remote .standards
 git commit -m "chore: update mavutech-coding-standards to latest"
 ```
+
+## Security standards layout
+
+Updated 2026-12-25. Shared requirements live in [Security](docs/standards/security.md); evidence and release decisions remain in [Enterprise Security](docs/standards/enterprise-security.md). Frontend responsibilities stay in [React web](docs/standards/react-web.md), [React Native](docs/standards/react-native.md) and [Axios](docs/standards/axios.md). Backend enforcement stays in [Node API](docs/standards/node-api.md); [Firebase](docs/standards/firebase.md) covers service integration.
+
+Use [Firebase data-access patterns](docs/standards/firebase-data-access.md) when choosing who owns reads/writes and [AI security](docs/standards/ai-security.md) for product assistants or development agents. The [Tickets skill](tickets/SKILL.md) requires relevant security outcomes and proof within existing ticket headings. [Enterprise DevOps](docs/standards/enterprise-devops.md) owns actual pipeline/release gates. No new framework or standalone security application is prescribed. Consuming projects must adopt the reviewed standards revision and implement/test the controls; editing this repository does not update their pinned submodules, installed skills or live services.

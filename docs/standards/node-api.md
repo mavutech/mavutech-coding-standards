@@ -310,13 +310,12 @@ export const globalErrorHandler = (
 ): void => {
   const requestId = req.headers['x-request-id'] as string;
 
-  // Log full error internally — never send to client
+  // Record safe context; detailed diagnostics require approved redaction and access controls
   console.error('Unhandled error:', {
     requestId,
     path: req.path,
     method: req.method,
-    error: err.message,
-    stack: err.stack,
+    code: 'UNHANDLED_ERROR', // Do not log raw exceptions or request content
   });
 
   sendError(
@@ -349,3 +348,14 @@ userService.update(req.params.id, { displayName, avatarUrl });
 - Helmet sets: `X-Frame-Options`, `X-Content-Type-Options`, `Strict-Transport-Security`, `X-XSS-Protection`
 - CORS: `ALLOWED_ORIGINS` comes from environment config — never `*` in production
 - Run `npm audit --production` before every deployment
+
+## Security enforcement boundary
+
+Apply the shared [security baseline](security.md) and ES-01 through ES-08 in [Enterprise Security](enterprise-security.md). Middleware handles cross-cutting verification; service methods own operation, resource, tenant and business-state authorization. Keep credentials and privileged policy server-side. Shared client/server types are useful, but importing a client validation schema never replaces server checks.
+
+- Inventory public, user-authenticated and provider/service routes. Verify the correct issuer/audience/project and current access scope; callbacks require verified provider/service identity. Limit each exception to its intended route and operation.
+- For Firebase, follow [App Check and data-path policy](firebase.md) and the [selected write pattern](firebase-data-access.md). An ordinary HTTP function requires explicit App Check verification. Authenticated requests still require record and action permission checks.
+- Enforce schema/size limits and reject unexpected authority or ownership fields. Protect resource use with limits suitable for multiple instances; the example in-memory limiter is only a starting point. Do not trust arbitrary forwarding headers or treat CORS as authentication.
+- Define safe operation identities, concurrent-update behavior and replay handling for important mutations. Reauthorize duplicate requests before returning saved results. Do not retry ambiguous payments or execute external side effects in retryable database transactions.
+- For cookie-authenticated operations, implement appropriate CSRF and session controls. For server URL fetching, restrict destinations/redirects and prevent unintended access to internal or metadata services.
+- Log safe error categories and correlation IDs, not raw exception messages, request bodies or credentials. Test unauthenticated, cross-tenant, revoked, duplicate and invalid-input cases at the HTTP/service boundary. Thin controllers do not remove the need for boundary tests.

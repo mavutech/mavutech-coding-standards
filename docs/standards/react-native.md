@@ -151,14 +151,24 @@ export const ROUTES = {
 
 ## Security (React Native / Expo Specific)
 
-- **Token storage:** Use `expo-secure-store` for all sensitive data — never AsyncStorage for tokens, keys, or PII
+- **Token storage:** Let the supported identity SDK manage its tokens with an approved persistence policy; do not duplicate them in app storage. Use platform secure storage for app-owned secrets that must persist, and minimize cached sensitive records.
 - **Deep links:** Validate all incoming deep link URLs before processing — never trust scheme params blindly
-- **API keys:** Never bundle API keys in the app binary — use environment variables and server-side proxies
+- **API keys:** Never bundle server credentials; client build environment variables are extractable too. Public Firebase client configuration is not a secret and does not grant data access.
 - **Certificate pinning:** Implement for any endpoint handling financial or health data
-- **Jailbreak/root detection:** Use `expo-device` to detect and warn on compromised devices for sensitive features
+- **Device integrity:** Evaluate supported native attestation and its device limitations; do not assume expo-device is a complete jailbreak/root detector. Integrity signals supplement server authorization.
 - **Screenshot prevention:** Disable screenshots on screens displaying sensitive data (payment info, PII)
-- **Obfuscation:** Enable Hermes and ProGuard/R8 for production builds — never ship unobfuscated JS
+- **Build hardening:** Use appropriate production build settings. Hermes, minification and obfuscation are not authorization controls or a way to protect bundled secrets.
 - **Dependency audit:** Run `npm audit` before every production release
 - **No eval:** Never use `eval` or dynamic `Function()` — especially dangerous in RN's JS context
-- **User input:** Sanitize all user input before sending to backend or rendering in any component
+- **User input:** Validate client input for usability and render untrusted content safely; the backend independently validates allowed fields and operations
 - **Error messages:** Never display raw server error messages or stack traces to the user
+
+## Security integration boundary (mobile)
+
+Follow [Security](security.md), [Axios](axios.md) for API clients, [Firebase data access](firebase-data-access.md) where applicable, and [AI security](ai-security.md) for assistants. Keep client adapters in the existing API/services layer and lifecycle logic in appropriate hooks; do not introduce a new security service or duplicate backend authorization in the UI.
+
+- Initialize the selected identity/App Check SDKs before protected calls. Use approved persistence and clear sensitive views/subscriptions on logout or workspace change. Treat attestation failures distinctly from sign-in failures.
+- Client validation, hidden buttons and route guards provide user experience only. Server/database checks must reject unauthorized actions even if those controls are bypassed.
+- Read only permitted fields/records, constrain subscriptions and prevent late responses from displaying another workspace's data. Define offline-cache behavior and revocation limits.
+- Keep server secrets out of bundles and public environment variables. Validate deep links/redirect destinations, render untrusted content safely and redact telemetry.
+- Verify the permitted path plus wrong-user/workspace, failed-attestation and stale-session behavior on supported platforms. SDK initialization or a successful bundle is not enforcement evidence.

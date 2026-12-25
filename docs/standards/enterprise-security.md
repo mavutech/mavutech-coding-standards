@@ -27,3 +27,7 @@ This standard extends [Security Standards](security.md) for production and enter
 - [OWASP Application Security Verification Standard](https://asvs.owasp.org/) for application verification requirements and levels.
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) and [OWASP API Security](https://api-security.owasp.org/) for implementation and API abuse cases.
 - [NIST Secure Software Development Framework](https://csrc.nist.gov/projects/ssdf) for secure development practice, and [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) for incident response.
+
+## Layer-specific implementation routes
+
+Use [Security ownership and verification](security.md) to assign enforcement to clients, APIs, data services and operations without inventing a separate security application. ES-02/ES-03 apply to both direct SDK and API paths. [Firebase data access](firebase-data-access.md) defines selectable read/write patterns; [AI security](ai-security.md) expands ES-07 for product assistants and development agents. These guides reuse the controls above rather than introduce a competing score or certification.
