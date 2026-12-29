@@ -42,6 +42,8 @@ mavutech-coding-standards/
     unit-tests.md               # Jest patterns for frontend, backend, security tests
     analytics.md                # Firebase Analytics, event naming, PII rules
     security.md                 # Cross-cutting security — auth, input, AI threat vectors
+    security-architecture.md    # Security decisions and required outcomes across applications
+    security-profile.md         # Worksheet for each private project
     enterprise-security.md      # Trust, identity, data protection, and security verification
     firebase-data-access.md     # Selectable read/write patterns and direct-access protection
     ai-security.md              # Product assistants and AI developer/tool boundaries
@@ -52,6 +54,10 @@ mavutech-coding-standards/
 ```
 
 ---
+
+## Security architecture
+
+Start with the [MavuTech security architecture standard](docs/standards/security-architecture.md) and the [private project worksheet](docs/standards/security-profile.md). They connect the security baseline with the application, service, data and operations controls.
 
 ## New Machine Setup
 

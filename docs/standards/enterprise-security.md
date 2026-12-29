@@ -31,3 +31,5 @@ This standard extends [Security Standards](security.md) for production and enter
 ## Layer-specific implementation routes
 
 Use [Security ownership and verification](security.md) to assign enforcement to clients, APIs, data services and operations without inventing a separate security application. ES-02/ES-03 apply to both direct SDK and API paths. [Firebase data access](firebase-data-access.md) defines selectable read/write patterns; [AI security](ai-security.md) expands ES-07 for product assistants and development agents. These guides reuse the controls above rather than introduce a competing score or certification.
+
+For control ownership across applications, use the [security architecture standard](security-architecture.md) and [adoption worksheet](security-profile.md).
