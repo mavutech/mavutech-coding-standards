@@ -284,3 +284,5 @@ For security-relevant work, identify the protected asset, permitted actors, enfo
 Projects must configure applicable secret/dependency/code scanning and security checks in CI, with required checks on protected release refs. Record tool coverage and unresolved findings against the reviewed revision. Follow ES-08 for remediation/dated exceptions and [Enterprise DevOps](enterprise-devops.md) for release gates and recovery. A document or AI review does not install these controls or prove they passed. Live security tests require explicit scope and authorization.
 
 See [Firebase data access](firebase-data-access.md) for selectable read/write patterns and [AI security](ai-security.md) for assistants and AI developers. Purely presentational changes need only relevant checks; do not manufacture security work unrelated to their effect.
+
+For control ownership across applications, use the [security architecture standard](security-architecture.md) and [adoption worksheet](security-profile.md).
