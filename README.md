@@ -57,7 +57,7 @@ mavutech-coding-standards/
 
 ## Security architecture
 
-Start with the [MavuTech security architecture standard](docs/standards/security-architecture.md) and the [private project worksheet](docs/standards/security-profile.md). They connect the security baseline with the application, service, data and operations controls.
+Start with the [MavuTech security architecture standard](docs/standards/security-architecture.md) and the [private project worksheet](docs/standards/security-profile.md). They connect the security baseline with the application, service, data and operations controls. Use the [reusable acceptance checks](security-checks/README.md) to verify isolated results.
 
 ## New Machine Setup
 
