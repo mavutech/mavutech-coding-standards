@@ -52,6 +52,10 @@ For a consequential action, record the **operation** and resource scope, the **t
 4. **Release.** Record the reviewed revision, protected environment, owner authorization, test evidence, deployment receipt, monitoring, stop conditions and last safe version. Use observation only for optional risk policies. Required authorization stays active. Zero observed events cannot establish an error rate.
 5. **Maintain.** Update the private profile whenever a rule, route, permission, provider or dependency changes. Follow the existing incident path on unexpected access or restriction, audit failure, service degradation or failed recovery. Roll back the affected control without erasing evidence. Track exceptions under ES-08 until independently verified.
 
+## Reusable acceptance checks
+
+Use the [offline checker and test definitions](../../security-checks/README.md) with isolated boundary tests. Record scope and retain the underlying proof. Put product-specific cases in the consuming project.
+
 ## Related standards
 
 - [Node APIs](node-api.md), [web](react-web.md), [native apps](react-native.md) and [HTTP clients](axios.md) define implementation responsibilities.
