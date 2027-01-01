@@ -31,3 +31,16 @@ Document thresholds, time windows and boundary handling, proof scope and allowed
 ## Handover
 
 Link the test run, provider evidence, deployed revision comparison and monitoring window. Record sample size, unavailable cases, missed and incorrect actions, incident contact, stop conditions and rollback proof. Mark unresolved items explicitly. Never place credentials, customer examples or internal operational settings in public material.
+
+## AI service register
+
+Use the [provider decision guide](ai-provider-decisions.md). Fill in one entry per purpose and installation in the private project. Keep secret values and customer records out of this register.
+
+| Decision | Record |
+| --- | --- |
+| Purpose | Owner, role, user confirmation, source and permitted fields, local substitution |
+| Provider | Eligible models, routers, destinations, processing locations and who can read input |
+| Restrictions | Training, retention exceptions, key isolation, fallback, unknown fields and policy expiry |
+| Costs | Owner-approved limits, reservation, reconciliation, cancellation and handling of unknown charges |
+| Operation | Disabled by default, stop owner, reversal procedure, independent deployment and activation evidence |
+| Proof | Synthetic test cases, expected and actual calls and effects, reviewed version, live status and next review |

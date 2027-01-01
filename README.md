@@ -47,6 +47,7 @@ mavutech-coding-standards/
     enterprise-security.md      # Trust, identity, data protection, and security verification
     firebase-data-access.md     # Selectable read/write patterns and direct-access protection
     ai-security.md              # Product assistants and AI developer/tool boundaries
+    ai-provider-decisions.md    # AI data classes, privacy, fees, verification and shutdown
     enterprise-qa.md            # Acceptance traceability, design comparison, defects and retesting
     enterprise-devops.md        # CI/CD, artifact integrity, rollout, and operations
     refactor-guide.md           # Audit and refactor workflow with security checklist

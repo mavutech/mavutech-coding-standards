@@ -26,3 +26,7 @@ Use safe synthetic fixtures in an authorized environment. Verify that instructio
 ## Sources
 
 Reviewed 2026-12-25: [OWASP prompt injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) and [OWASP excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). These inform the controls; project-specific implementation still needs verification.
+
+## Provider decisions
+
+Use [Choosing what an AI provider may see](ai-provider-decisions.md) for task classification, spending controls, route approval and recovery.
